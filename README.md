@@ -12,3 +12,4 @@ maintenance through a web dashboard.
 ## Status
 - [x] Phase 1: Environment setup
 - [x] Phase 2: Synthetic data, preprocessing, target creation
+- [x] Phase 3: Exploratory data analysis

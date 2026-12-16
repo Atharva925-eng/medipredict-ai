@@ -48,3 +48,9 @@ VALID_RANGES = {
     "ambient_humidity_pct": (0, 100),
     "filter_pressure_drop_kpa": (0, 10),
 }
+
+# ----- Phase 3 (EDA) -----
+# EDA only uses the earliest 70% of dates. The rest is kept unseen for final testing.
+EDA_FRACTION = 0.70
+FIGURES_DIR = REPORTS_DIR / "figures"
+EDA_REPORT_FILE = REPORTS_DIR / "phase3_eda_report.txt"

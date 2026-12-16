@@ -1,0 +1,72 @@
+MediPredict AI - Phase 3 EDA report
+(Data is SYNTHETIC. Not real hospital data.)
+============================================================
+Full labeled data : 51,925 rows, 2024-01-01 to 2026-05-19
+EDA period (70%)  : 36,346 rows, 2024-01-01 to 2025-08-31
+Held out (unseen) : 15,579 rows after 2025-08-31
+
+--- 1. Class balance (EDA period) ---
+No failure (0): 34,457   Failure<=30d (1): 1,889   Positive rate: 5.2%
+Imbalance ratio : about 18.2 : 1
+Positive rate by department:
+   ICU                  8.0%
+   Respiratory Ward     5.7%
+   Operation Theatre    3.0%
+   Emergency            2.1%
+Positive rate by model_type:
+   Model-A              6.9%
+   Model-B              5.2%
+   Model-C              4.0%
+
+--- 2. Rows and failures per asset ---
+Rows per asset: min 597, median 606, max 609
+Failure events in EDA period: 64
+Assets with 0 failures: 19 of 60
+Failures per asset: min 0, median 1, max 4
+
+--- 3. Feature summary (mean by class) ---
+                            mean_when_0  mean_when_1  difference
+operating_hours_today            14.260       16.223       1.963
+cumulative_operating_hours    22559.271    22934.926     375.655
+days_since_last_service          49.342       63.890      14.548
+motor_temp_c                     48.760       51.344       2.584
+vibration_mm_s                    1.388        1.710       0.322
+error_count_7d                    0.863        1.444       0.581
+ambient_humidity_pct             56.123       56.369       0.246
+filter_pressure_drop_kpa          1.261        1.437       0.176
+asset_age_years                   5.135        5.368       0.233
+
+--- 4. Correlation of each feature with the target ---
+   vibration_mm_s               +0.178
+   filter_pressure_drop_kpa     +0.174
+   motor_temp_c                 +0.161
+   error_count_7d               +0.115
+   days_since_last_service      +0.103
+   operating_hours_today        +0.077
+   asset_age_years              +0.023
+   cumulative_operating_hours   +0.010
+   ambient_humidity_pct         +0.004
+
+--- 5. Positive rate by humidity quintile (a 'no effect' check) ---
+   (9.999, 44.5]          5.0%
+   (44.5, 53.3]           6.0%
+   (53.3, 60.8]           5.3%
+   (60.8, 67.2]           4.2%
+   (67.2, 90.2]           5.5%
+
+--- 6. Figures ---
+   saved figure: 03_class_balance.png
+   saved figure: 03_feature_distributions.png
+   saved figure: 03_correlation_heatmap.png
+   saved figure: 03_positive_rate_over_time.png
+   saved figure: 03_rate_by_feature_bins.png
+   saved figure: 03_asset_timeline.png
+   (timeline asset: V-036)
+
+--- 7. Cautions for modelling ---
+* Consecutive daily rows of one asset are almost identical, and their 30-day
+  windows overlap, so the real amount of independent information is much
+  smaller than the row count. Never split randomly by row; split by DATE.
+* Failures are rare, so plain accuracy is misleading. Use precision, recall,
+  F1, ROC-AUC and PR-AUC.
+* These patterns exist because OUR generator put them there (synthetic data).
