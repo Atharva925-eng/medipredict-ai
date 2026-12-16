@@ -1,0 +1,30 @@
+MediPredict AI - Phase 2 preprocessing report
+(Data is SYNTHETIC. Not real hospital data.)
+=======================================================
+Raw reading rows: 53745
+1. Duplicate rows removed: 30
+2. Out-of-range values set to missing:
+   operating_hours_today      0
+   motor_temp_c               116
+   vibration_mm_s             112
+   error_count_7d             0
+   ambient_humidity_pct       0
+   filter_pressure_drop_kpa   0
+4. Missing sensor values: 3339 -> 2 after forward fill
+   Rows dropped because values were still missing: 2
+5. Asset info merged. Asset age added. Rows: 53713
+   Saved cleaned data: D:\college project\major project 2\medipredict-ai\ml\data\interim\ventilator_clean.csv
+6. Target 'failure_within_30d' created (window = 30 days)
+7. Rows removed from last 30 days (unknown future): 1788
+   Last usable date: 2026-05-19
+=======================================================
+Final rows            : 51925
+Assets                : 60
+Date range            : 2024-01-01 to 2026-05-19
+Positive rows (fail<=30d): 2736 (5.3%)
+Positive rate by department:
+   Emergency            3.4%
+   ICU                  8.0%
+   Operation Theatre    2.4%
+   Respiratory Ward     5.4%
+Saved: D:\college project\major project 2\medipredict-ai\ml\data\processed\ventilator_labeled.csv
