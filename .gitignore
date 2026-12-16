@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets (never commit real passwords or keys)
+.env
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Data and models (large or regenerated files)
+ml/data/raw/*
+ml/data/interim/*
+ml/data/processed/*
+ml/models/*
+!**/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

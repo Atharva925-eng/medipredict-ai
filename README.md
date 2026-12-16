@@ -1,0 +1,13 @@
+# MediPredict AI
+
+Intelligent predictive maintenance for healthcare equipment (final-year AIML project).
+
+Goal: estimate the probability that a piece of equipment (starting with ventilators)
+fails within the next 30 days, explain the prediction with SHAP, and help prioritize
+maintenance through a web dashboard.
+
+> Note: Until real hospital data is available, the prototype uses clearly documented
+> synthetic data. Results on synthetic data do not represent real hospital performance.
+
+## Status
+- [x] Phase 1: Environment setup
