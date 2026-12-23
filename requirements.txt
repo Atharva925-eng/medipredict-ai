@@ -9,3 +9,14 @@ matplotlib>=3.8
 seaborn>=0.13
 python-dotenv>=1.0
 pytest>=8.0
+
+# ---- Stage A: extended scope (ML explainability, backend, database) ----
+xgboost>=2.0
+shap>=0.45
+joblib>=1.3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+pydantic-settings>=2.2
+httpx>=0.27

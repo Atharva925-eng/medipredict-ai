@@ -13,3 +13,4 @@ maintenance through a web dashboard.
 - [x] Phase 1: Environment setup
 - [x] Phase 2: Synthetic data, preprocessing, target creation
 - [x] Phase 3: Exploratory data analysis
+- [x] Stage A: Environment setup for extended scope (features 1-4, infrastructure assets)
