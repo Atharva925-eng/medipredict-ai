@@ -54,3 +54,25 @@ VALID_RANGES = {
 EDA_FRACTION = 0.70
 FIGURES_DIR = REPORTS_DIR / "figures"
 EDA_REPORT_FILE = REPORTS_DIR / "phase3_eda_report.txt"
+
+# ----- Stage B (simulated fleet) -----
+SIM_DIR = PROJECT_ROOT / "ml" / "data" / "simulated"
+FLEET_START_DATE = "2024-01-01"
+FLEET_N_DAYS = 1090  # last day = 2026-12-25
+FLEET_SEED_TRAIN = 101
+FLEET_SEED_DEMO = 202
+
+TRAIN_ASSETS_FILE = SIM_DIR / "train_fleet_assets.csv"
+TRAIN_READINGS_FILE = SIM_DIR / "train_fleet_readings.csv"
+TRAIN_EVENTS_FILE = SIM_DIR / "train_fleet_events.csv"
+DEMO_ASSETS_FILE = SIM_DIR / "demo_fleet_assets.csv"
+DEMO_READINGS_FILE = SIM_DIR / "demo_fleet_readings.csv"
+DEMO_EVENTS_FILE = SIM_DIR / "demo_fleet_events.csv"
+
+FLEET_VALID_RANGES = {
+    "usage_hours_today": (0, 24),
+    "temperature_c": (0, 130),
+    "vibration_mm_s": (0, 30),
+    "error_count_daily": (0, 200),
+    "ambient_humidity_pct": (0, 100),
+}
