@@ -37,3 +37,14 @@ Train 3 models on the train period. Compare on validation (PR-AUC). Calibrate th
 2. The test period uses the same assets as training, only later in time.
 3. The demo fleet uses the same rules as the training fleet, so it is not independent validation.
 4. Neighbouring daily rows of one asset are highly similar, so the effective sample size is smaller than the row count.
+
+## Stage C2: improved features (SIMULATED data)
+Added in ml/src/features_v2.py (all past-only):
+| Feature | Meaning |
+|---|---|
+| temp_mean_7d, vib_mean_7d | Smoothed 7-day temperature and vibration levels (less daily noise) |
+| temp_vs_baseline, vib_vs_baseline | 7-day level minus the asset's own past average (fixes different normal levels per asset type) |
+| error_vs_baseline | 7-day error average minus the asset's own past average |
+| days_since_return | Readings since the asset last came back from a gap in the data (for example a repair); capped at 90 |
+
+Four feature sets (A current, B without asset_age_years, C current + new, D new without asset_age_years) were compared with 3 models on VALIDATION only. The winner is calibrated on validation and scored on the test period once. The Stage C model had already been scored on the test period, so the final test numbers have been seen twice and are slightly optimistic.

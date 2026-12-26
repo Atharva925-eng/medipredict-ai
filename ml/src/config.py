@@ -93,3 +93,10 @@ TRAIN_END = "2025-08-31"
 VAL_START = "2025-10-01"
 VAL_END = "2026-03-31"
 TEST_START = "2026-05-01"
+
+# ----- Stage C2 (feature improvement) -----
+PROCESSED_TRAIN_FEATURES_V2 = DATA_PROCESSED / "train_fleet_features_v2.csv"
+PROCESSED_DEMO_FEATURES_V2 = DATA_PROCESSED / "demo_fleet_features_v2.csv"
+MODEL_V2_FILE = MODELS_DIR / "risk_model_v2.joblib"
+METRICS_V2_FILE = REPORTS_DIR / "stageC2_metrics.json"
+C2_REPORT_FILE = REPORTS_DIR / "stageC2_report.txt"

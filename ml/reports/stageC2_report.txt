@@ -1,0 +1,73 @@
+MediPredict AI - Stage C2 feature improvement report
+(Data is SIMULATED. Metrics are NOT real-world accuracy.)
+==========================================================================
+Warm-up rows dropped: 1,800
+Same rows as the Stage C feature file: True
+Demo fleet v2 feature rows: 12,576 for 12 assets
+Rows: train 34,366 | validation 10,767 | test 12,367
+Positive rate: train 8.8% | validation 11.4% | test 11.8%
+
+--- Feature sets x models on VALIDATION (trained on TRAIN; test not used) ---
+  feature set                  model                 ROC-AUC   PR-AUC
+  A: current (19)              Logistic Regression     0.632    0.201
+  A: current (19)              Random Forest           0.550    0.159
+  A: current (19)              XGBoost                 0.605    0.163
+  B: current minus age         Logistic Regression     0.632    0.201
+  B: current minus age         Random Forest           0.586    0.151
+  B: current minus age         XGBoost                 0.626    0.165
+  C: current + new             Logistic Regression     0.631    0.210
+  C: current + new             Random Forest           0.535    0.153
+  C: current + new             XGBoost                 0.593    0.166
+  D: current + new minus age   Logistic Regression     0.631    0.211
+  D: current + new minus age   Random Forest           0.577    0.147
+  D: current + new minus age   XGBoost                 0.615    0.165
+  (rule: service ratio)                                0.608    0.138  reference only
+  Random guess PR-AUC = validation positive rate = 0.114
+
+Selected (highest validation PR-AUC): D: current + new minus age + Logistic Regression
+Stage C model on validation (set A + Logistic Regression): PR-AUC 0.201, ROC-AUC 0.632
+Gain in validation PR-AUC: +0.010
+VERDICT: no meaningful improvement over the Stage C model on validation (gain below 0.01).
+Note: 12 combinations were compared on the same validation data, so the winner's
+validation score is slightly optimistic.
+
+Top features of the selected model (absolute standardized coefficient):
+   vib_mean_7d                  1.704
+   vib_vs_baseline              1.585
+   service_interval_ratio       1.410
+   service_overdue_days         1.237
+   type_UPS                     1.116
+   error_vs_baseline            1.097
+   temp_vs_baseline             0.809
+   type_Medical_Gas_Compressor  0.800
+
+Calibrated on validation. Alert threshold (best F1 on validation): 0.150 (F1 0.284)
+
+--- TEST period results (selected combination, scored once) ---
+  ROC-AUC   : 0.706
+  PR-AUC    : 0.247   (random guess = 0.118)
+  Precision : 0.252
+  Recall    : 0.407
+  F1-score  : 0.311
+  Brier     : 0.0986 calibrated vs 0.0991 raw (lower is better)
+  Confusion matrix: TN 9,139  FP 1,767  FN 866  TP 595
+  Rule baseline (service ratio only): ROC-AUC 0.672, PR-AUC 0.215
+  Stage C model on test (for comparison): ROC-AUC 0.720, PR-AUC 0.240
+  Caution: the test period was already scored once for the Stage C model, so these
+  test numbers have been seen twice. Treat them as slightly optimistic.
+
+Test results by asset type (calibrated probabilities):
+  type                          rows  pos rate  ROC-AUC
+  Generator                    1,632     12.4%    0.690
+  HVAC Air Handling Unit       2,050     14.9%    0.630
+  Medical Gas Compressor       2,046     16.8%    0.736
+  UPS                          1,656     15.6%    0.713
+  Ventilator                   4,983      7.0%    0.708
+
+Figure saved: 07_feature_set_comparison.png
+Model saved: D:\college project\major project 2\medipredict-ai\ml\models\risk_model_v2.joblib
+
+Cautions:
+* The test period uses the same assets as training, only later in time.
+* The data follows rules we wrote; scores are not real-world accuracy.
+* Failures in the generator are random events, so a perfect score is impossible.
