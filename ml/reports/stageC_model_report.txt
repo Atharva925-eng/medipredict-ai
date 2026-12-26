@@ -1,0 +1,43 @@
+MediPredict AI - Stage C model report
+(Data is SIMULATED. Metrics are NOT real-world accuracy.)
+========================================================================
+Features used (19): usage_hours_today, usage_ratio_7d, temperature_c, temp_change_30d, vibration_mm_s, vib_change_30d, error_count_daily, error_mean_7d, error_mean_30d, error_increase, service_overdue_days, service_interval_ratio, asset_age_years, ambient_humidity_pct, type_Ventilator, type_Generator, type_UPS, type_HVAC_Air_Handling_Unit, type_Medical_Gas_Compressor
+Rows: train 34,366 | validation 10,767 | test 12,367
+Positive rate: train 8.8% | validation 11.4% | test 11.8%
+
+--- Model comparison on VALIDATION (models trained on TRAIN) ---
+  model                   ROC-AUC   PR-AUC    Brier    thr   prec  recall     F1
+  Logistic Regression       0.632    0.201   0.0992   0.12   0.20    0.41   0.27
+  Random Forest             0.550    0.159   0.1049   0.06   0.13    0.64   0.22
+  XGBoost                   0.605    0.163   0.1038   0.04   0.14    0.76   0.24
+  (rule: service ratio)     0.608    0.138   reference only, not eligible
+  Random guess PR-AUC equals the positive rate: 0.114
+
+Selected model (highest validation PR-AUC): Logistic Regression
+Calibrated on validation. Alert threshold (best F1 on validation): 0.138 (F1 0.267)
+
+--- TEST period results (selected model, scored once) ---
+  ROC-AUC   : 0.720
+  PR-AUC    : 0.240   (random guess = 0.118)
+  Precision : 0.254
+  Recall    : 0.431
+  F1-score  : 0.320
+  Brier     : 0.0989 calibrated vs 0.0995 raw (lower is better)
+  Confusion matrix: TN 9,054  FP 1,852  FN 831  TP 630
+  Rule baseline (service ratio only): ROC-AUC 0.672, PR-AUC 0.215
+
+Test results by asset type (calibrated probabilities):
+  type                          rows  pos rate  ROC-AUC
+  Generator                    1,632     12.4%    0.699
+  HVAC Air Handling Unit       2,050     14.9%    0.626
+  Medical Gas Compressor       2,046     16.8%    0.735
+  UPS                          1,656     15.6%    0.724
+  Ventilator                   4,983      7.0%    0.730
+
+Figures saved: 06_roc_pr_calibration.png, 06_confusion_matrix.png
+Model saved: D:\college project\major project 2\medipredict-ai\ml\models\risk_model.joblib
+
+Cautions:
+* The test period uses the same assets as training, only later in time.
+  It does not show how the model handles a brand-new machine.
+* The data follows rules we wrote, so good scores mean the model recovered them.

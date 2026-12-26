@@ -15,3 +15,4 @@ maintenance through a web dashboard.
 - [x] Phase 3: Exploratory data analysis
 - [x] Stage A: Environment setup for extended scope (features 1-4, infrastructure assets)
 - [x] Stage B: Asset registry and simulated fleet data (12 demo + 60 training assets)
+- [x] Stage C: Feature engineering and first model (3 models compared, calibrated, saved)

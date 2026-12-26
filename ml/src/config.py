@@ -76,3 +76,20 @@ FLEET_VALID_RANGES = {
     "error_count_daily": (0, 200),
     "ambient_humidity_pct": (0, 100),
 }
+
+# ----- Stage C (features and model) -----
+PROCESSED_TRAIN_FEATURES = DATA_PROCESSED / "train_fleet_features.csv"
+PROCESSED_DEMO_FEATURES = DATA_PROCESSED / "demo_fleet_features.csv"
+MODELS_DIR = PROJECT_ROOT / "ml" / "models"
+MODEL_FILE = MODELS_DIR / "risk_model.joblib"
+METRICS_FILE = REPORTS_DIR / "stageC_metrics.json"
+FEATURE_REPORT_FILE = REPORTS_DIR / "stageC_features_report.txt"
+MODEL_REPORT_FILE = REPORTS_DIR / "stageC_model_report.txt"
+
+WARMUP_DAYS = 30  # first rows of each asset lack enough history for rolling features
+
+# Date-based split. Gaps equal the 30-day prediction window so labels never overlap.
+TRAIN_END = "2025-08-31"
+VAL_START = "2025-10-01"
+VAL_END = "2026-03-31"
+TEST_START = "2026-05-01"

@@ -88,7 +88,7 @@ def simulate_asset(rng, asset, dates):
     next_service_in = interval + int(rng.integers(-10, 21)) - days_since_service
     repair_days_left = 0
 
-    doy = dates.dayofyear.to_numpy()
+    doy = dates.day_of_year.to_numpy()
     humidity = (
         55
         + 15 * np.sin(2 * np.pi * doy / 365)

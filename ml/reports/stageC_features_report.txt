@@ -1,0 +1,45 @@
+MediPredict AI - Stage C feature report
+(Data is SIMULATED. Not real hospital data.)
+============================================================
+Training fleet reading rows        : 64,635
+Warm-up rows dropped (short history): 1,800
+Last 30 days removed (label unknown): 1,769   (last usable date 2026-11-25)
+Rows inside the 30-day gaps removed    : 3,566
+
+Split summary (split by DATE, never random):
+  split      rows  assets  positives    rate   date range
+  train    34,366      60      3,025    8.8%   2024-01-31 to 2025-08-31
+  val      10,767      60      1,230   11.4%   2025-10-01 to 2026-03-31
+  test     12,367      60      1,461   11.8%   2026-05-01 to 2026-11-25
+
+Positive rate by asset type (all splits):
+  HVAC Air Handling Unit     15.1%
+  Medical Gas Compressor     13.2%
+  UPS                        10.5%
+  Generator                  9.8%
+  Ventilator                 6.3%
+
+Saved: D:\college project\major project 2\medipredict-ai\ml\data\processed\train_fleet_features.csv
+Demo fleet feature rows: 12,576 for 12 assets
+Saved: D:\college project\major project 2\medipredict-ai\ml\data\processed\demo_fleet_features.csv
+
+Demo fleet, latest day (what the model will see for each asset):
+  asset    date        usage_ratio_7d  error_increase  overdue_days
+  GEN-01   2026-12-25            0.78            0.03           -37
+  GEN-02   2026-12-25            1.09            0.42           -46
+  HVAC-01  2026-12-25            1.01           -1.43          -106
+  MGC-01   2026-12-25            0.94            0.57            36
+  UPS-01   2026-12-25            1.00           -0.20             6
+  UPS-02   2026-12-25            1.00            0.51           -70
+  VENT-01  2026-12-25            1.01           -0.56           -76
+  VENT-02  2026-12-25            0.98           -0.71           -79
+  VENT-03  2026-12-25            0.80            0.21            -3
+  VENT-04  2026-12-25            1.26            0.38           -15
+  VENT-05  2026-12-25            0.90           -0.29           -21
+  VENT-06  2026-12-25            1.01           -0.47           -88
+
+Leakage safeguards:
+* Every feature uses only data on or before the reading date.
+* The target is built from the event log and looks strictly AFTER the reading date.
+* 30-day gaps separate train, validation and test; the last 30 days are removed.
+* Criticality is NOT a model feature (it is used for ranking later).
