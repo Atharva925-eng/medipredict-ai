@@ -74,13 +74,15 @@ def test_predictions_match_source_file(db, tables):
 
 def test_alerts_match_model_output(db, tables):
     payload = json.loads(config.DEMO_ALERTS_FILE.read_text(encoding="utf-8"))
-    assert _count(db, tables.Alert) == 12
+    latest = date.fromisoformat(payload["as_of_date"])
+    assert _count(db, tables.Alert, tables.Alert.alert_date == latest) == 12
     stored = {
         code: (prob, level, text)
         for code, prob, level, text in db.execute(
             select(tables.Asset.asset_code, tables.Alert.risk_probability,
                    tables.Alert.risk_level, tables.Alert.explanation)
             .join(tables.Alert, tables.Alert.asset_id == tables.Asset.id)
+            .where(tables.Alert.alert_date == latest)
         )
     }
     for a in payload["alerts"]:

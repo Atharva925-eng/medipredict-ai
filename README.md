@@ -19,3 +19,4 @@ maintenance through a web dashboard.
 - [x] Stage C2: Improved features compared on validation (v2 model saved)
 - [x] Stage D: SHAP explainable alerts (feature 1) with risk levels and inspection guidance
 - [x] Stage E: PostgreSQL tables (assets, readings, events, predictions, alerts, schedules, audit) loaded with simulated data
+- [x] Stage F: FastAPI backend (alerts, priority queue, history and trends, maintenance scheduling)
