@@ -8,7 +8,7 @@
 
 ## Method
 1. The saved model is a calibrated Logistic Regression. SHAP (LinearExplainer) gives each feature's contribution to the risk score. They add up exactly to the model output (checked in the script).
-2. The 18 features are grouped into drivers (vibration, temperature, errors, maintenance, usage, recent repair, humidity, asset age, asset type), because correlated features share credit.
+2. The 24 features are grouped into drivers (vibration, temperature, errors, maintenance, usage, recent repair, humidity, asset age, asset type), because correlated features share credit.
 3. Only groups that RAISE risk by at least 0.10 (log-odds) are named. Asset type is never named, it only shifts the baseline.
 4. Sentences state a fact (for example "overdue by N days") only when the data supports it. Otherwise a neutral wording such as "adds to the risk score" is used. Tests check this.
 
