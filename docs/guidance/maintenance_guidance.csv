@@ -1,0 +1,17 @@
+asset_type,driver_group,inspection_check,source
+*,vibration,Inspect mounts and moving parts for looseness wear or imbalance,Prototype generic guidance
+*,temperature,Check cooling airflow filters and ventilation around the unit,Prototype generic guidance
+*,errors,Review the recent error log and run the built-in self-test,Prototype generic guidance
+*,maintenance,Schedule the preventive service that is due,Prototype generic guidance
+*,usage,Review workload and consider sharing load with a standby unit,Prototype generic guidance
+*,recent_repair,Verify the last repair and run a post-repair check,Prototype generic guidance
+*,asset_age,Review the age of wear parts and the replacement plan,Prototype generic guidance
+*,humidity,Check room conditions against the equipment operating range,Prototype generic guidance
+Ventilator,vibration,Inspect the blower or turbine and its mounts,Prototype generic guidance
+Ventilator,maintenance,Schedule service including filter replacement,Prototype generic guidance
+Generator,vibration,Inspect engine mounts belts and the alternator coupling,Prototype generic guidance
+Generator,temperature,Check coolant level radiator and exhaust,Prototype generic guidance
+UPS,temperature,Check battery temperature and fan airflow,Prototype generic guidance
+UPS,maintenance,Schedule a battery health test and service,Prototype generic guidance
+HVAC Air Handling Unit,vibration,Inspect fan bearings belts and dampers,Prototype generic guidance
+Medical Gas Compressor,vibration,Inspect compressor mounts bearings and belts,Prototype generic guidance

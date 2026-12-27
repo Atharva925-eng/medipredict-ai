@@ -1,0 +1,127 @@
+MediPredict AI - Stage D explainable alerts report
+(Data is SIMULATED. Alerts are decision support, not a replacement for staff judgment.)
+============================================================================
+Model: Logistic Regression | feature set: D: current + new minus age | 24 features
+Alert threshold: 0.150 | calibration slope: 0.584
+Risk levels: Low < 0.150 <= Medium < 0.299 <= High
+
+SHAP additivity check (base value + SHAP sum vs model output): max error 3.11e-15
+
+--- Risk levels versus what actually happened (descriptive check, nothing is tuned) ---
+  validation:
+    level        rows   share  observed failure rate
+    Low         8,381   77.8%                   8.6%
+    Medium      2,305   21.4%                  20.7%
+    High           81    0.8%                  43.2%
+    Observed rate rises Low -> Medium -> High: yes
+  test:
+    level        rows   share  observed failure rate
+    Low        10,005   80.9%                   8.7%
+    Medium      2,315   18.7%                  24.4%
+    High           47    0.4%                  66.0%
+    Observed rate rises Low -> Medium -> High: yes
+
+--- Global drivers: average size of each group's push on the risk score (validation) ---
+   vibration       1.023
+   asset_type      0.862
+   temperature     0.372
+   errors          0.188
+   maintenance     0.163
+   usage           0.079
+   recent_repair   0.054
+   humidity        0.016
+   (humidity has no real effect in the generator, so it should be near the bottom)
+
+Demo risk history saved: 12,576 rows -> D:\college project\major project 2\medipredict-ai\ml\data\processed\demo_fleet_risk_history.csv
+
+--- Alerts for the 12 demo assets, as of 2026-12-25 (highest risk first) ---
+  asset    area               crit   risk  level
+  MGC-01   Facility / Plant R    3  26.1%  Medium
+  VENT-06  Respiratory Ward      2  13.2%  Low
+  UPS-01   ICU                   3  13.0%  Low
+  UPS-02   Emergency             2  10.6%  Low
+  VENT-03  Emergency             2  10.1%  Low
+  VENT-04  Operation Theatre     2   9.6%  Low
+  VENT-05  Respiratory Ward      2   8.8%  Low
+  VENT-01  ICU                   3   8.7%  Low
+  GEN-02   Facility / Plant R    3   8.1%  Low
+  GEN-01   Facility / Plant R    3   7.0%  Low
+  HVAC-01  Facility / Plant R    2   4.8%  Low
+  VENT-02  ICU                   3   4.7%  Low
+  Levels: High 0, Medium 1, Low 11
+
+Explanations and suggested inspection checks:
+
+  MGC-01 (Medical Gas Compressor, Facility / Plant Room)
+    Medium risk (26%): temperature is above this asset's normal level; vibration is above this asset's normal level; errors increased over the past week.
+      - Temperature: +1.38  | check: Check cooling airflow filters and ventilation around the unit
+      - Vibration: +1.18  | check: Inspect compressor mounts bearings and belts
+      - Errors: +0.17  | check: Review the recent error log and run the built-in self-test
+      Lowering risk: maintenance status
+
+  VENT-06 (Ventilator, Respiratory Ward)
+    Low risk (13%): time since the last service adds to the risk score; error count adds to the risk score; temperature is above this asset's normal level.
+      - Maintenance status: +0.41  | check: Schedule service including filter replacement
+      - Errors: +0.30  | check: Review the recent error log and run the built-in self-test
+      - Temperature: +0.16  | check: Check cooling airflow filters and ventilation around the unit
+      Lowering risk: vibration
+
+  UPS-01 (UPS, ICU)
+    Low risk (13%): no factor is pushing the risk up noticeably.
+      Lowering risk: vibration, errors
+
+  UPS-02 (UPS, Emergency)
+    Low risk (11%): no factor is pushing the risk up noticeably.
+      Lowering risk: vibration, maintenance status
+
+  VENT-03 (Ventilator, Emergency)
+    Low risk (10%): temperature is above this asset's normal level; errors increased over the past week.
+      - Temperature: +0.35  | check: Check cooling airflow filters and ventilation around the unit
+      - Errors: +0.30  | check: Review the recent error log and run the built-in self-test
+      Lowering risk: vibration, usage
+
+  VENT-04 (Ventilator, Operation Theatre)
+    Low risk (10%): errors increased over the past week.
+      - Errors: +0.47  | check: Review the recent error log and run the built-in self-test
+      Lowering risk: vibration
+
+  VENT-05 (Ventilator, Respiratory Ward)
+    Low risk (9%): no factor is pushing the risk up noticeably.
+      Lowering risk: vibration
+
+  VENT-01 (Ventilator, ICU)
+    Low risk (9%): time since the last service adds to the risk score.
+      - Maintenance status: +0.34  | check: Schedule service including filter replacement
+      Lowering risk: temperature, errors
+
+  GEN-02 (Generator, Facility / Plant Room)
+    Low risk (8%): vibration level adds to the risk score; time since the last service adds to the risk score.
+      - Vibration: +1.45  | check: Inspect engine mounts belts and the alternator coupling
+      - Maintenance status: +0.17  | check: Schedule the preventive service that is due
+      Lowering risk: temperature, usage
+
+  GEN-01 (Generator, Facility / Plant Room)
+    Low risk (7%): vibration level adds to the risk score; time since the last service adds to the risk score.
+      - Vibration: +1.76  | check: Inspect engine mounts belts and the alternator coupling
+      - Maintenance status: +0.11  | check: Schedule the preventive service that is due
+      Lowering risk: temperature, errors
+
+  HVAC-01 (HVAC Air Handling Unit, Facility / Plant Room)
+    Low risk (5%): vibration level adds to the risk score.
+      - Vibration: +0.26  | check: Inspect fan bearings belts and dampers
+      Lowering risk: temperature, recent repair
+
+  VENT-02 (Ventilator, ICU)
+    Low risk (5%): time since the last service adds to the risk score.
+      - Maintenance status: +0.36  | check: Schedule service including filter replacement
+      Lowering risk: temperature, errors
+
+Alerts saved: D:\college project\major project 2\medipredict-ai\ml\data\processed\demo_fleet_alerts.json
+Figure saved: 08_shap_drivers.png
+
+Cautions:
+* SHAP shows what moved the model's score, not what caused a failure.
+* Contributions are relative to an average row of the training data.
+* The inspection checks are generic prototype text. Replace them with wording
+  from your hospital's approved maintenance manuals (see docs/explainability_design.md).
+* All data is SIMULATED; the model is modest, so probabilities are modest.

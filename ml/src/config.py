@@ -100,3 +100,13 @@ PROCESSED_DEMO_FEATURES_V2 = DATA_PROCESSED / "demo_fleet_features_v2.csv"
 MODEL_V2_FILE = MODELS_DIR / "risk_model_v2.joblib"
 METRICS_V2_FILE = REPORTS_DIR / "stageC2_metrics.json"
 C2_REPORT_FILE = REPORTS_DIR / "stageC2_report.txt"
+
+# ----- Stage D (explainable alerts) -----
+# Risk levels are relative to the model's alert threshold:
+#   Low    : probability below the threshold
+#   Medium : from 1 x the threshold up to RISK_HIGH_MULTIPLE x the threshold
+#   High   : RISK_HIGH_MULTIPLE x the threshold or more
+RISK_HIGH_MULTIPLE = 2.0
+DEMO_ALERTS_FILE = DATA_PROCESSED / "demo_fleet_alerts.json"
+DEMO_RISK_HISTORY_FILE = DATA_PROCESSED / "demo_fleet_risk_history.csv"
+D_REPORT_FILE = REPORTS_DIR / "stageD_report.txt"
