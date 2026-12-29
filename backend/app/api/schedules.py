@@ -4,9 +4,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from backend.app.api.auth_deps import get_current_user
 from backend.app.api.deps import get_asset_or_404
 from backend.app.db.session import get_db
-from backend.app.models.tables import Alert, Asset, AuditLog, MaintenanceSchedule
+from backend.app.models.tables import Alert, Asset, AuditLog, MaintenanceSchedule, User
 from backend.app.schemas.schedules import ScheduleCreate, ScheduleOut, ScheduleStatus, ScheduleUpdate
 
 router = APIRouter(prefix="/api/schedules", tags=["schedules"])
@@ -20,9 +21,13 @@ def _out(s: MaintenanceSchedule, asset: Asset) -> ScheduleOut:
     )
 
 
-def _audit(db: Session, action: str, s: MaintenanceSchedule, details: dict) -> None:
-    # user_id stays empty until login exists (a later stage).
-    db.add(AuditLog(action=action, entity="maintenance_schedule", entity_id=str(s.id), details=details))
+def _audit(db: Session, user: User, action: str, s: MaintenanceSchedule, details: dict) -> None:
+    db.add(
+        AuditLog(
+            user_id=user.id, action=action, entity="maintenance_schedule",
+            entity_id=str(s.id), details=details,
+        )
+    )
 
 
 def _open_schedule_id(db: Session, asset_id: int, exclude_id: int | None = None):
@@ -35,7 +40,7 @@ def _open_schedule_id(db: Session, asset_id: int, exclude_id: int | None = None)
 
 
 @router.post("", response_model=ScheduleOut, status_code=201)
-def create_schedule(body: ScheduleCreate, db: Session = Depends(get_db)):
+def create_schedule(body: ScheduleCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     asset = get_asset_or_404(db, body.asset_code)
     if body.alert_id is not None:
         alert = db.get(Alert, body.alert_id)
@@ -47,12 +52,12 @@ def create_schedule(body: ScheduleCreate, db: Session = Depends(get_db)):
 
     s = MaintenanceSchedule(
         alert_id=body.alert_id, asset_id=asset.id, inspection_date=body.inspection_date,
-        status="Scheduled", assigned_to=body.assigned_to, notes=body.notes,
+        status="Scheduled", assigned_to=body.assigned_to, notes=body.notes, created_by=user.id,
     )
     db.add(s)
     db.flush()
     _audit(
-        db, "schedule_created", s,
+        db, user, "schedule_created", s,
         {"asset": asset.asset_code, "inspection_date": body.inspection_date.isoformat(), "alert_id": body.alert_id},
     )
     db.commit()
@@ -88,7 +93,9 @@ def get_schedule(schedule_id: int, db: Session = Depends(get_db)):
 
 
 @router.patch("/{schedule_id}", response_model=ScheduleOut)
-def update_schedule(schedule_id: int, body: ScheduleUpdate, db: Session = Depends(get_db)):
+def update_schedule(
+    schedule_id: int, body: ScheduleUpdate, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+):
     s = db.get(MaintenanceSchedule, schedule_id)
     if s is None:
         raise HTTPException(404, "Schedule not found.")
@@ -108,7 +115,7 @@ def update_schedule(schedule_id: int, body: ScheduleUpdate, db: Session = Depend
     for key, value in changes.items():
         setattr(s, key, value)
     after = {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in changes.items()}
-    _audit(db, "schedule_updated", s, {"before": before, "changes": after})
+    _audit(db, user, "schedule_updated", s, {"before": before, "changes": after})
     db.commit()
     db.refresh(s)
     return _out(s, db.get(Asset, s.asset_id))

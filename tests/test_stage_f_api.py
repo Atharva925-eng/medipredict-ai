@@ -21,15 +21,10 @@ LEVELS = {"Low", "Medium", "High"}
 
 
 @pytest.fixture(scope="module")
-def client():
-    try:
-        from backend.app.db.session import engine
-
-        with engine.connect():
-            pass
-    except Exception as exc:  # noqa: BLE001
-        pytest.skip(f"Database not available: {type(exc).__name__}")
-    return TestClient(app)
+def client(test_users, login):
+    c = TestClient(app)
+    c.headers.update(login(c, test_users["technician"], test_users["password"]))
+    return c
 
 
 @pytest.fixture

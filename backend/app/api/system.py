@@ -7,6 +7,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from backend.app.api.deps import resolve_date
+from backend.app.api.auth_deps import get_current_user
 from backend.app.core.rules import SHOWCASE_DATE
 from backend.app.db.session import get_db
 from backend.app.models.tables import Asset, DailyReading, MaintenanceSchedule, RiskPrediction
@@ -29,7 +30,7 @@ def health(db: Session = Depends(get_db)):
     }
 
 
-@router.get("/dates")
+@router.get("/dates", dependencies=[Depends(get_current_user)])
 def dates(db: Session = Depends(get_db)):
     first, latest = db.execute(
         select(func.min(RiskPrediction.prediction_date), func.max(RiskPrediction.prediction_date))
@@ -37,7 +38,7 @@ def dates(db: Session = Depends(get_db)):
     return {"first_date": first, "latest_date": latest, "showcase_date": SHOWCASE_DATE, "note": SNAPSHOT_NOTE}
 
 
-@router.get("/dashboard")
+@router.get("/dashboard", dependencies=[Depends(get_current_user)])
 def dashboard(as_of: dt.date | None = Query(None, alias="date"), db: Session = Depends(get_db)):
     d = resolve_date(db, as_of)
     mv = get_model_version(db)

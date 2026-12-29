@@ -38,3 +38,6 @@ All date parameters are optional (default: latest day) and mean "as of that simu
 5. Medium alerts can still carry generic inspection checks when a driver's contribution is small.
 6. No authentication or roles yet, so audit entries have no user.
 7. The priority weights are an assumption, not a hospital risk assessment.
+
+## Update (Stage G): authentication
+Login is now required for every endpoint except /api/health, /api/auth/login and /docs. Send the header `Authorization: Bearer <token>`. New endpoints: POST /api/auth/login, GET /api/auth/me, POST /api/auth/change-password, GET/POST /api/users, PATCH /api/users/{id}, GET /api/audit-logs (administrator only). Schedule changes now record the user. See docs/security_design.md.
