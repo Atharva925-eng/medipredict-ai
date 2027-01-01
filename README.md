@@ -22,3 +22,4 @@ maintenance through a web dashboard.
 - [x] Stage F: FastAPI backend (alerts, priority queue, history and trends, maintenance scheduling)
 - [x] Stage G: Authentication, administrator and technician roles, audit log
 - [x] Stage G2: Administrator-only CSV Data Import (mapping, validation report, chunked load, rollback)
+- [x] Stage H1: Frontend foundation (Poppins theme, login, app shell, dashboard)
