@@ -41,3 +41,6 @@ All date parameters are optional (default: latest day) and mean "as of that simu
 
 ## Update (Stage G): authentication
 Login is now required for every endpoint except /api/health, /api/auth/login and /docs. Send the header `Authorization: Bearer <token>`. New endpoints: POST /api/auth/login, GET /api/auth/me, POST /api/auth/change-password, GET/POST /api/users, PATCH /api/users/{id}, GET /api/audit-logs (administrator only). Schedule changes now record the user. See docs/security_design.md.
+
+## Update (Stage G2): Data Import (administrator only)
+GET /api/imports/fields, GET /api/imports, GET /api/imports/{id}, POST /api/imports (multipart upload), POST /api/imports/{id}/validate, /commit, /rollback, /cancel. See docs/import_design.md.

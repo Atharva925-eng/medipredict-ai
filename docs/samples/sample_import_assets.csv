@@ -1,0 +1,4 @@
+asset_code,asset_name,asset_type,area,install_year,criticality,service_interval_days,model_type,serial_number
+SAMPLE-01,Sample Ventilator,Ventilator,ICU,2021,3,90,Model-A,SN-SAMPLE-01
+SAMPLE-02,Sample UPS,UPS,Emergency,2020,2,120,Standard,SN-SAMPLE-02
+SAMPLE-03,Sample Toaster,Toaster,ICU,2020,2,90,Standard,SN-SAMPLE-03

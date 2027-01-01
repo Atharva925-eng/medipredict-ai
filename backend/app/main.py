@@ -10,7 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.app.api import admin, alerts, assets, auth, history, queue, schedules, system
+from backend.app.api import admin, alerts, assets, auth, history, imports, queue, schedules, system
 from backend.app.api.auth_deps import get_current_user
 from backend.app.core.security import AuthNotConfigured
 from backend.app.services.model_service import ModelNotReady
@@ -53,5 +53,6 @@ async def validation_handler(request: Request, exc: RequestValidationError):
 app.include_router(system.router)  # /api/health is public; dates and dashboard protect themselves
 app.include_router(auth.router)  # login is public; the other auth routes protect themselves
 app.include_router(admin.router)  # administrator only
+app.include_router(imports.router)  # administrator only (CSV Data Import)
 for module in (assets, history, alerts, queue, schedules):  # any logged-in user
     app.include_router(module.router, dependencies=[Depends(get_current_user)])

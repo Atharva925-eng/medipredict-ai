@@ -34,3 +34,6 @@ Logged with user id and IP address: login success and failure, password changes,
 6. Any technician can edit any schedule.
 7. The audit log is not tamper-proof: someone with database access can change it.
 8. /docs is public in this prototype.
+
+## Update (Stage G2): Data Import
+Only administrators can use /api/imports. Uploads are limited in size, saved under a server-generated name (the client file name is never used as a path), checked for binary content and kept out of Git. Every import action is audited with the user id and never logs file contents. Commit requires an explicit confirmation of written permission.

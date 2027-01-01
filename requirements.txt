@@ -24,3 +24,6 @@ httpx>=0.27
 # ---- Stage G: authentication ----
 PyJWT>=2.8
 bcrypt>=4.1
+
+# ---- Stage G2: file upload ----
+python-multipart>=0.0.9

@@ -21,3 +21,4 @@ maintenance through a web dashboard.
 - [x] Stage E: PostgreSQL tables (assets, readings, events, predictions, alerts, schedules, audit) loaded with simulated data
 - [x] Stage F: FastAPI backend (alerts, priority queue, history and trends, maintenance scheduling)
 - [x] Stage G: Authentication, administrator and technician roles, audit log
+- [x] Stage G2: Administrator-only CSV Data Import (mapping, validation report, chunked load, rollback)
